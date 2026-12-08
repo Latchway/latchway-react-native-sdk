@@ -1322,7 +1322,7 @@ private let maximumHeaders = 128
 private let maximumHeaderBytes = 128 * 1024
 private let maximumHeaderValueBytes = 8 * 1024
 private let reactNativeFrameworkID = "react-native-fetch"
-private let reactNativeFrameworkVersion = "0.82.0"
+private let reactNativeFrameworkVersion = "0.88.2"
 private let nativeComponentConfigurationKeys = Set([
     "baseURL", "applicationID", "environment", "appVersion", "sdkVersion", "contractVersion",
     "protocolVersion", "allowInsecureLoopback", "account", "nativeAppABI",

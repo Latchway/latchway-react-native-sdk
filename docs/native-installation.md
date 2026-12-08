@@ -1,6 +1,6 @@
 # Native installation
 
-React Native 2.0.1 uses the fresh shared-account model and pins iOS 2.0.1 plus
+React Native 2.0.2 uses the fresh shared-account model and pins iOS 2.0.1 plus
 Android 1.2.2. Install Pods and rebuild both native apps; bridge ABI 3 is not
 compatible with an older JS/native bundle. Historical artifacts are unchanged.
 

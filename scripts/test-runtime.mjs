@@ -87,7 +87,7 @@ test("one explicit entry installs missing globals and stable async symbols", () 
   const env = runtime();
   assert.equal(env.Symbol.asyncIterator, Symbol.for("Symbol.asyncIterator"));
   assert.equal(env.Symbol.asyncDispose, Symbol.for("Symbol.asyncDispose"));
-  assert.equal(env.navigator.userAgent, "ReactNative/0.82");
+  assert.equal(env.navigator.userAgent, "ReactNative/0.88");
   for (const name of ["ReadableStream", "WritableStream", "TransformStream", "TextDecoder", "TextEncoder"]) {
     assert.equal(typeof env[name], "function");
   }
@@ -128,12 +128,19 @@ test("both bootstraps repair the actual RN partial URL without widening destinat
   }
   const native = rnURL("URL");
   const paths = ["/v1/responses", "/v1/chat/completions"];
+  // React Native 0.88 fixed the trailing slash older releases appended to API
+  // paths, but reading searchParams still re-serializes href. That remaining
+  // partial behavior is why both bootstraps must still replace it.
   for (const path of paths) {
-    assert.equal(new native.URL(`https://example.invalid${path}`).pathname, `${path}/`);
+    assert.equal(new native.URL(`https://example.invalid${path}`).pathname, path);
   }
+  const query = new native.URL("child?q=hello%20world", "https://example.invalid/root/");
+  assert.equal(query.href, "https://example.invalid/root/child?q=hello%20world");
+  assert.equal(query.searchParams.get("q"), "hello world");
+  assert.notEqual(query.href, "https://example.invalid/root/child?q=hello%20world");
   for (const appOwned of [false, true]) {
     const fetch = () => {};
-    const env = runtime({ ...native, fetch }, appOwned);
+    const env = runtime({ ...native, ...rnURL("URLSearchParams"), fetch }, appOwned);
     assert.equal(env.URL, URL);
     assert.equal(env.fetch, fetch);
     for (const path of paths) {

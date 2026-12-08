@@ -6,7 +6,7 @@
     "support": "experimental",
     "react_native": {
       "minimum": "0.82.0",
-      "latest": "0.82.0"
+      "latest": "0.88.2"
     }
   },
   "consumer_versions": {

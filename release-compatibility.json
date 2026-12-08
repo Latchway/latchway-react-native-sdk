@@ -17,8 +17,8 @@
   },
   "react_native": {
     "package": "@latchway/react-native",
-    "version": "2.0.1",
-    "baseline": "0.82.0",
+    "version": "2.0.2",
+    "baseline": "0.88.2",
     "supported_range": ">=0.74.0 <1.0.0",
     "minimum": {
       "react_native": "0.74.0",
@@ -30,8 +30,8 @@
       "android_gradle_plugin": "8.12.0",
       "cli": "13.6.9"
     },
-    "cli": "20.0.0",
-    "react": "19.1.1",
+    "cli": "20.2.0",
+    "react": "19.3.0",
     "react_peer": "^18.2.0 || ^19.0.0",
     "new_architecture": true,
     "node_linker": "hoisted",
@@ -70,7 +70,7 @@
     "build_tools_version": "36.0.0",
     "ndk_version": "27.1.12297006",
     "publisher_android_gradle_plugin": "9.3.2",
-    "consumer_android_gradle_plugin": "8.12.0",
+    "consumer_android_gradle_plugin": "9.2.1",
     "kotlin": "2.3.21"
   }
 }

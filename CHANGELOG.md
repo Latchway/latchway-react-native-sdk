@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format follows Keep a Changelog, and releases will follow Semantic
 Versioning once package publication begins.
 
+## [2.0.2] - Unreleased
+
+- Move the development and example baseline to React Native 0.88.2, React
+  19.3.0 and React Native CLI 20.2.0. The standalone Android bridge build, the
+  example and the native conformance driver now use Android Gradle Plugin
+  9.2.1 with Gradle 9.4.1, keeping React Native 0.88's `android.builtInKotlin`
+  and `android.newDsl` opt-outs. The peer range, 0.74 minimum host, native SDK
+  pins and wire protocol are unchanged.
+- Report React Native framework version 0.88.2 in
+  `X-Latchway-Framework-Version` from iOS, JavaScript and the conformance
+  gateway; the `react-native-fetch` registry fixture now lists 0.88.2 as latest
+  (minimum stays 0.82.0). The polyfilled `navigator.userAgent` reads
+  `ReactNative/0.88`.
+
 ## [2.0.1] - 2026-09-10
 
 - Preserve safe gateway detail and existing Problem diagnostics across iOS,

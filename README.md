@@ -78,15 +78,15 @@ See [supplied identity](docs/supplied-identity.md) and
   explicit required-attestation `sharedNativeCallers` policy.
 - Node 24.19+ and pnpm 10.15 for repository development.
 
-Install `@latchway/react-native@2.0.1`, update Pods, and rebuild both native apps.
+Install `@latchway/react-native@2.0.2`, update Pods, and rebuild both native apps.
 Native pins are iOS 2.0.1 and Android 1.2.2; the JavaScript client is 1.1.1.
 Use one native SDK implementation. RN and native must not link separate iOS
 CocoaPods and SPM copies. See [native installation](docs/native-installation.md)
 and [minimum-host toolchain](docs/react-native-compatibility.md).
 
 The supported minimum is not a promise that every RN minor or every optional
-Firebase/LangChain dependency has been tested. The main example uses RN 0.82 /
-React 19.1. The SDK does not install Firebase, LangChain, a Babel plugin or global
+Firebase/LangChain dependency has been tested. The main example uses RN 0.88 /
+React 19.3. The SDK does not install Firebase, LangChain, a Babel plugin or global
 polyfills. Its required JavaScript dependencies are `@latchway/client` and a
 private `web-streams-polyfill` fallback. Optional integration tooling remains
 application-owned; see [LangChain](docs/langchain.md).

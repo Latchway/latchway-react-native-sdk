@@ -20,7 +20,8 @@ function hasWorkingURL(): boolean {
   try {
     const url = new globalThis.URL("child?q=hello%20world", "https://example.invalid/root/");
     const routes = ["/v1/responses", "/v1/chat/completions"];
-    // RN's partial URL can parse queries but append a slash to API paths.
+    // RN's partial URL appended a slash to API paths before 0.88, and still
+    // re-serializes href once searchParams is read.
     // Read searchParams before href: access must not change serialization.
     return routes.every((path) => {
       const route = new globalThis.URL(`https://example.invalid${path}`);
@@ -58,5 +59,5 @@ if (typeof AbortSignal.prototype.throwIfAborted === "undefined") {
 // LangChain expects a string when navigator exists. This is runtime detection,
 // not caller-supplied trust or framework attribution in the native protocol.
 if (typeof navigator !== "undefined" && typeof navigator.userAgent !== "string") {
-  Object.defineProperty(navigator, "userAgent", { value: "ReactNative/0.82", configurable: true });
+  Object.defineProperty(navigator, "userAgent", { value: "ReactNative/0.88", configurable: true });
 }

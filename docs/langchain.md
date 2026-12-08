@@ -7,7 +7,7 @@ DPoP and refresh credentials stay native.
 
 ## Install
 
-This guide targets the 2.0.1 supplied-identity API. Upgrade JavaScript and native
+This guide targets the 2.0.2 supplied-identity API. Upgrade JavaScript and native
 apps together; older constructors and authority callbacks are no longer exposed.
 
 The complete LangChain example is tested on React Native 0.82 / React 19.1,
@@ -17,7 +17,7 @@ require downgrading the example or guarantee every third-party dependency on
 the minimum host.
 
 ```sh
-npm install --save-exact @latchway/react-native@2.0.1 @latchway/langchain@1.1.0 \
+npm install --save-exact @latchway/react-native@2.0.2 @latchway/langchain@1.1.0 \
   @latchway/client@1.1.1 @langchain/core@1.2.9 @langchain/openai@1.5.10 openai@7.8.0
 ```
 
