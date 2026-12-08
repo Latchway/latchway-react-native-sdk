@@ -1,6 +1,6 @@
 # Example application
 
-This directory contains complete React Native 0.82 New Architecture iOS and
+This directory contains complete React Native 0.88 New Architecture iOS and
 Android hosts named `LatchwayExample`. It uses Firebase Authentication for the
 app-owned identity JWT and `react-native-config` for non-secret deployment
 values. The primary action requests an SSE response and consumes `Response.body`
@@ -11,7 +11,7 @@ buffered mock. JavaScript never receives Authorization or DPoP headers.
 The compatibility lock pins React Native Firebase 25.1.0, Firebase Apple SDK
 12.15.0, and Firebase Android BoM 34.15.0. Do not upgrade those independently:
 the React Native Firebase 26.3 line has an upstream iOS codegen return-type
-regression with the locked React Native 0.82 generator. Move the set together
+regression with the locked React Native 0.88 generator. Move the set together
 only after the replacement passes both native host gates.
 
 The **Run framework consumers** action executes real OpenAI Responses, Vercel

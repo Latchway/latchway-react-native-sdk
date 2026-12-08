@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/Latchway/latchway-react-native-sdk",
-  "release": "v2.0.1",
-  "version": "2.0.1",
+  "release": "v2.0.2",
+  "version": "2.0.2",
   "package": "@latchway/react-native",
   "documents": [
     {
@@ -59,7 +59,7 @@
       "path": "frameworks/error-handling.md",
       "kind": "framework",
       "source": {
-        "file": "docs/release/v2.0.1.md",
+        "file": "docs/release/v2.0.2.md",
         "start_line": 1
       }
     }
@@ -67,7 +67,7 @@
   "supported_versions": [
     {
       "name": "@latchway/react-native",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "source": {
         "file": "package.json",
         "start_line": 1,
@@ -76,7 +76,7 @@
     },
     {
       "name": "@latchway/react-native/testing",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "source": {
         "file": "package.json",
         "start_line": 1,
@@ -85,7 +85,7 @@
     },
     {
       "name": "@latchway/react-native/package.json",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "source": {
         "file": "package.json",
         "start_line": 1,
@@ -155,7 +155,7 @@
     },
     {
       "name": "React Native latest",
-      "version": "0.82.0",
+      "version": "0.88.2",
       "source": {
         "file": "docs/react-native-compatibility.md"
       }
@@ -225,7 +225,7 @@
     },
     {
       "name": "Android Gradle Plugin",
-      "version": "8.12.0",
+      "version": "9.2.1",
       "source": {
         "file": "android/settings.gradle.kts",
         "start_line": 1,
@@ -234,7 +234,7 @@
     },
     {
       "name": "Gradle",
-      "version": "8.13",
+      "version": "9.4.1",
       "source": {
         "file": "android/gradle/wrapper/gradle-wrapper.properties",
         "start_line": 3,

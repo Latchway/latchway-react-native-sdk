@@ -62,7 +62,7 @@ export class NativeFrameworkGateway implements NativeLatchwayModule {
   private nextResponse = 1;
   private readonly active = new Map<string, ActiveResponse>();
   private frameworkID = "react-native-fetch";
-  private frameworkVersion = "0.82.0";
+  private frameworkVersion = "0.88.2";
   private sessionExpired = false;
 
   constructor(private responder: NativeFrameworkResponder = defaultFrameworkReply) {}

@@ -15,14 +15,15 @@ Versions through 1.1.2 declare React Native 0.82 / React 19.1.
 | Host | React | Architecture |
 | --- | --- | --- |
 | Minimum: React Native 0.74.0 | 18.2.0 | New Architecture enabled explicitly |
-| Main development/example: React Native 0.82.0 | 19.1.1 | New Architecture |
+| Main development/example: React Native 0.88.2 | 19.3.0 | New Architecture |
 
 The package admits React Native `>=0.74.0 <1.0.0` and React
 `^18.2.0 || ^19.0.0`. These are not independently interchangeable: use the React
 version required by your React Native release. The broader RN peer range allows
 newer 0.x releases without requiring a package metadata update. It is not a
 guarantee that every minor release has been tested: recorded release validation
-covers 0.74.0 and 0.82.0. Current-source changes need the separate checks below.
+covers 0.74.0 and 0.82.0; current source builds against 0.88.2. Current-source
+changes need the separate checks below.
 RN 1.0 and later remain excluded.
 RN 0.73 and earlier lack the Android `BaseReactPackage`
 API used by this bridge and are not supported. Legacy Architecture is not
@@ -34,9 +35,9 @@ React Native 0.82, React 19.1 and Firebase dependency locks.
 
 ## Android host settings
 
-### Version 2.0.1 setup
+### Version 2.0.2 setup
 
-The Android 1.2.2 SDK and RN 2.0.1 bridge compile against API
+The Android 1.2.2 SDK and RN 2.0.2 bridge compile against API
 34, with `minCompileSdk = 34` in their AAR metadata. Android native runtime
 minimum remains 23; the RN bridge runtime minimum remains 24. No Firebase,
 Play Integrity or Kotlin dependency downgrade is part of this change.
@@ -69,8 +70,23 @@ The alignment property above bypasses only the older build plugin's Kotlin-1.9-s
 automatic target configuration. Pair it with the explicit Java 17
 `compileOptions` and Kotlin `compilerOptions.jvmTarget` configuration in the
 fixture's root build file. Do not disable Kotlin target validation or metadata
-checks. This setting is for older RN plugins, not a requirement for the 0.82
+checks. This setting is for older RN plugins, not a requirement for the 0.88
 baseline.
+
+### Android Gradle Plugin 9 hosts
+
+The React Native 0.88 baseline builds with Android Gradle Plugin 9.2.1 and
+Gradle 9.4.1. The bridge still applies the Kotlin Android plugin itself, so an
+AGP 9 host must keep the two opt-outs the React Native 0.88 template already
+writes to `android/gradle.properties`:
+
+```properties
+android.builtInKotlin=false
+android.newDsl=false
+```
+
+Removing them makes AGP 9 reject the bridge's Kotlin plugin. AGP 8 hosts,
+including the 0.74 minimum fixture, need neither property.
 
 The RN 0.74 fixture uses the official `@react-native/gradle-plugin@0.76.9` as
 a **build-only** development dependency. The original 0.74 Gradle plugin cannot
@@ -105,7 +121,7 @@ The adapter maps the modern plugin's generated output to those names and keeps
 the unmerged RN 0.74 native-library layout. It does not edit installed RN source,
 replace the TurboModule implementation, or perform a second module discovery.
 It refuses other runtime/plugin pairs and Legacy Architecture. Use this adapter
-only for the documented 0.74 setup, not for the 0.82 example.
+only for the documented 0.74 setup, not for the 0.88 example.
 
 Finalize the Java 17 compile options in `androidComponents.finalizeDsl`, as the
 root fixture does. Configuring them only when Kotlin tasks are realized can
@@ -141,7 +157,7 @@ to the target. Hosts that already contain Swift do not need another dummy file.
 
 ## Verify current source at the minimum
 
-The current checkout and consumer scripts target the 2.0.1 fresh-account
+The current checkout and consumer scripts target the 2.0.2 fresh-account
 API and its 17-method ABI-3 bridge. Build a new archive from this checkout;
 do not pass an old 1.x archive as proof of
 the changed API. These checks deliberately reject the older bridge surface.
@@ -150,7 +166,7 @@ These checks do not publish packages or change installed application dependencie
 ```sh
 pnpm build
 pnpm pack --pack-destination /absolute/path/to/current-source-archives
-pnpm compatibility:minimum --tarball /absolute/path/to/current-source-archives/latchway-react-native-2.0.1.tgz --keep
+pnpm compatibility:minimum --tarball /absolute/path/to/current-source-archives/latchway-react-native-2.0.2.tgz --keep
 ```
 
 The check installs that archive with strict npm peer validation, asserts that
@@ -168,7 +184,7 @@ against pinned iOS 2.0.1 after publication. Android uses native 1.2.2; no local
 Maven repository is required for a published consumer.
 
 The core-only package consumer can also check a freshly packed archive with
-`pnpm consumer:check --published --react-native-tarball /absolute/path/to/current-source-archives/latchway-react-native-2.0.1.tgz`.
+`pnpm consumer:check --published --react-native-tarball /absolute/path/to/current-source-archives/latchway-react-native-2.0.2.tgz`.
 Here `--published` selects the registry **shared JS client dependency** only.
 It does not mean the React Native archive is published or prove a native build.
 

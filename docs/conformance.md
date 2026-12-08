@@ -54,7 +54,7 @@ coordinate-substituted proofs. The React Native report remains ineligible
 unless all of its own runtime checks pass (eight on iOS, including direct
 assertion reuse; seven on Android) and every imported proof passes.
 
-The repository's native source jobs build official React Native 0.82 iOS and
+The repository's native source jobs build official React Native 0.88 iOS and
 Android hosts against the exact locked SDK source releases. The published
 dependency jobs repeat those builds with local CocoaPods paths and Maven
 repositories removed. Neither is physical-device attestation evidence.

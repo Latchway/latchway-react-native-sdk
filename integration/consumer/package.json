@@ -6,8 +6,8 @@
   "dependencies": {
     "@latchway/client": "1.1.0",
     "@latchway/react-native": "2.0.0",
-    "react": "19.1.1",
-    "react-native": "0.82.0"
+    "react": "19.3.0",
+    "react-native": "0.88.2"
   },
   "devDependencies": {
     "@types/react": "19.2.18",

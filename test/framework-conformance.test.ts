@@ -119,7 +119,7 @@ describe("React Native framework conformance", () => {
       id: "react-native-fetch",
       integration: "native_backed_fetch",
       support: "experimental",
-      react_native: { minimum: "0.82.0", latest: "0.82.0" },
+      react_native: { minimum: "0.82.0", latest: "0.88.2" },
     });
     expect(fixture.case_ids).toEqual(FRAMEWORK_CASES.map(({ id }) => id));
     expect(fixture.rn_only.case_ids).toEqual(REACT_NATIVE_FRAMEWORK_CASES.map(({ id }) => id));

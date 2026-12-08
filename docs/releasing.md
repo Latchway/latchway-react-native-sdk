@@ -4,7 +4,7 @@ The release is driven by `release-compatibility.json`; it is not assembled from
 whatever happens to be at the tips of sibling repositories. CI reads the
 locked commits from that file, checks out those exact objects, verifies every
 SDK contract lock, rebuilds and checks the full core contract bundle, and then
-builds real React Native 0.82 hosts.
+builds real React Native 0.88 hosts.
 
 ## Single-maintainer v1 publication profile
 
