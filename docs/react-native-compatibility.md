@@ -136,7 +136,9 @@ host is a compile/registration check, not a Play-distributed test application.
 Use an Xcode toolchain with Swift 6, an iOS deployment target at least 15.0
 (or the higher minimum required by the host RN release), and CocoaPods.
 The minimum fixture uses iOS 15.1 and static frameworks. Enable New Architecture
-before installing pods:
+before installing pods. React Native 0.74 cannot use the
+Swift package, so also add the [iOS SDK pod](native-installation.md#ios-sdk-dependency)
+to the Podfile:
 
 ```sh
 cd ios
@@ -144,7 +146,7 @@ RCT_NEW_ARCH_ENABLED=1 pod install
 ```
 
 For reproducible installation, set `ENV['RCT_NEW_ARCH_ENABLED'] = '1'` in the
-Podfile as well. See the [minimum host Podfile](https://github.com/Latchway/latchway-react-native-sdk/blob/v1.2.0/integration/minimum-host/ios/Podfile).
+Podfile as well. See the [minimum host Podfile](https://github.com/Latchway/latchway-react-native-sdk/blob/v2.0.3/integration/minimum-host/ios/Podfile).
 App Attest entitlements, root-private Keychain access groups and real-device
 verification remain necessary for authenticated production requests.
 

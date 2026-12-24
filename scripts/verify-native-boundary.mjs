@@ -146,6 +146,9 @@ const podspec = await readFile(new URL("../LatchwayReactNative.podspec", import.
 if (!podspec.includes(`spec.dependency "${compatibility.ios.pod}", "${compatibility.ios.version}"`)) {
   throw new Error("The iOS native dependency is not pinned to the locked release.");
 }
+if (!podspec.includes(`requirement: { kind: "exactVersion", version: "${compatibility.ios.version}" }`)) {
+  throw new Error("The iOS Swift package is not pinned to the locked release.");
+}
 const androidBuild = await readFile(new URL("../android/build.gradle.kts", import.meta.url), "utf8");
 for (const artifact of compatibility.android.artifacts) {
   const coordinate = `implementation("${compatibility.android.group}:${artifact}:${compatibility.android.version}")`;

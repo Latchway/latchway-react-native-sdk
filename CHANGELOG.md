@@ -12,8 +12,9 @@ Versioning once package publication begins.
   `unknownSystemFailure`. Previously such an installation could stay unable to
   establish a session. The JavaScript API, Android SDK pin, peer ranges and wire
   protocol are unchanged.
-- iOS apps must now add the iOS SDK's Git tag to their Podfile, because CocoaPods
-  trunk no longer accepts new versions. See `docs/native-installation.md`.
+- On React Native 0.75 or newer, the iOS SDK is now installed as a Swift package,
+  because CocoaPods trunk no longer accepts new versions. React Native 0.74 apps, and
+  apps whose own code uses Latchway, need a change: see `docs/native-installation.md`.
 
 ## [2.0.2] - Unreleased
 

@@ -12,8 +12,9 @@ or embedded-mode switch in this integration.
 
 ## Configure
 
-Install `@latchway/react-native@2.0.3`, add the [iOS SDK pod](native-installation.md#ios-sdk-pod)
-to your Podfile, update Pods and rebuild both native apps.
+Install `@latchway/react-native@2.0.3`, update Pods and rebuild both native apps. If
+your Swift code also uses Latchway, see
+[iOS SDK dependency](native-installation.md#ios-sdk-dependency).
 JavaScript and native bridge ABI 3 must be upgraded together; no JS-only update.
 Keep one native SDK copy if the host already uses Latchway directly.
 

@@ -72,8 +72,9 @@ resumes it without changing generation. No permanent JS callback is required.
 
 ## Native dependencies and platform policy
 
-Resolve one native SDK implementation. On iOS, use the native SDK supplied by
-the RN CocoaPods graph rather than also linking a second SPM copy. Align native
+Resolve one native SDK implementation. On iOS, use the Swift
+package or the pod for the whole app, never both; see
+[iOS SDK dependency](native-installation.md#ios-sdk-dependency). Align native
 Android versions through the host's normal dependency graph. A missing or
 incompatible shared-app bridge fails explicitly; there is no second root-client
 fallback. See [native installation](native-installation.md).

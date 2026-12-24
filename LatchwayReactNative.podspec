@@ -22,9 +22,23 @@ Pod::Spec.new do |spec|
   spec.pod_target_xcconfig = {
     "CLANG_CXX_LANGUAGE_STANDARD" => "c++20",
     "DEFINES_MODULE" => "YES",
+    # When the app target also links the Latchway Swift package, Xcode builds one
+    # shared framework outside this pod's build directory: in PackageFrameworks for
+    # builds, and in the products root for archives.
+    "FRAMEWORK_SEARCH_PATHS" => '$(inherited) "${PODS_CONFIGURATION_BUILD_DIR}" "${PODS_CONFIGURATION_BUILD_DIR}/PackageFrameworks"',
   }
 
-  spec.dependency "Latchway/AppAttest", "2.0.2"
+  # CocoaPods trunk accepts no new versions, so React Native 0.75+ gets the iOS
+  # SDK through Swift Package Manager. Older hosts, and Podfiles that set
+  # `$LatchwayDisableSPM = true`, declare the pod from its Git tag instead.
+  if respond_to?(:spm_dependency, true) && !$LatchwayDisableSPM
+    spm_dependency(spec,
+      url: "https://github.com/Latchway/latchway-ios-sdk.git",
+      requirement: { kind: "exactVersion", version: "2.0.2" },
+      products: ["Latchway", "LatchwayAppAttest"])
+  else
+    spec.dependency "Latchway/AppAttest", "2.0.2"
+  end
   if respond_to?(:install_modules_dependencies, true)
     install_modules_dependencies(spec)
   else

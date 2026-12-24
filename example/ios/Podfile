@@ -16,6 +16,10 @@ $RNFirebaseDisableSPM = true
 $RNFirebaseAsStaticFramework = true
 use_frameworks! :linkage => :static
 
+# The App Intents target and local SDK builds use the Latchway pod, so the
+# bridge must use the same pod instead of the Swift package.
+$LatchwayDisableSPM = true
+
 react_native_config = nil
 target 'LatchwayExample' do
   if ENV['LATCHWAY_IOS_SDK_PATH']

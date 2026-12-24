@@ -192,8 +192,8 @@
       "version": "2.0.2",
       "source": {
         "file": "LatchwayReactNative.podspec",
-        "start_line": 27,
-        "end_line": 27
+        "start_line": 34,
+        "end_line": 41
       }
     },
     {

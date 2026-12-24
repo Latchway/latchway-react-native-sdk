@@ -7,20 +7,38 @@ compatible with an older JS/native bundle. Historical artifacts are unchanged.
 For React Native 0.74 hosts, follow the complete
 [minimum-version toolchain and New Architecture setup](react-native-compatibility.md).
 
-## iOS SDK pod
+## iOS SDK dependency
 
 CocoaPods trunk stopped accepting new versions on 2 December 2026, so iOS SDK
-2.0.2 is not on the CocoaPods CDN. Add its Git tag to every app target that uses
-React Native in your `Podfile`, then run `pod install`:
+2.0.2 is not on the CocoaPods CDN.
+
+**React Native 0.75 or newer:** `pod install` adds the iOS SDK as a Swift package.
+No Podfile change is needed. Xcode 26 or newer is required.
+
+If your own Swift code also imports Latchway and the Podfile uses
+`use_frameworks! :linkage => :dynamic`, add
+`https://github.com/Latchway/latchway-ios-sdk.git` to the app project in Xcode with
+**Exact Version** 2.0.2, and link `Latchway` and `LatchwayAppAttest` to the app target.
+Call `LatchwayApp.configure` with both modules imported. Change this version whenever
+you upgrade `@latchway/react-native`. Remove any `pod 'Latchway…'` line: a pod and a
+Swift package would be two separate copies. With static linkage, linking the package
+to the app as well causes duplicate symbols, so keep the pod as described below.
+
+**React Native 0.74, or apps that keep the pod:** add the pod from its Git tag to every
+app target that uses React Native. On React Native 0.75 or newer, also set
+`$LatchwayDisableSPM`:
 
 ```ruby
-pod 'Latchway/AppAttest', :git => 'https://github.com/Latchway/latchway-ios-sdk.git', :tag => 'v2.0.2'
+$LatchwayDisableSPM = true # Not needed on React Native 0.74.
+
+target 'YourApp' do
+  pod 'Latchway/AppAttest', :git => 'https://github.com/Latchway/latchway-ios-sdk.git', :tag => 'v2.0.2'
+end
 ```
 
-Without this line `pod install` cannot find `Latchway/AppAttest (= 2.0.2)`. When you
-upgrade this package, move the tag to the iOS version it pins. Targets that use other
-subspecs, such as `Latchway/AppExtensions`, need the same `:git` and `:tag`. Expo
-projects that regenerate `ios/` need to add the line through a config plugin.
+Without the pod line, `pod install` cannot find `Latchway/AppAttest (= 2.0.2)`. Move
+the tag when you upgrade this package. Targets that use other subspecs, such as
+`Latchway/AppExtensions`, need the same `:git` and `:tag`.
 
 ## iOS application
 
@@ -51,8 +69,8 @@ Fresh account storage does not require inventory of prior SDK stores or invoke
 a migration callback.
 
 Install the native pods selected by the matching RN package/source configuration,
-then rebuild the app. Keep a single native implementation: do not also link
-another SPM copy into the host. Local source paths belong only in development
+then rebuild the app. Keep a single native implementation: use either the Swift
+package or the pod for the whole app, never both. Local source paths belong only in development
 host configuration, never the published RN podspec.
 
 Enable App Attest on the application identifier. Real attestation requires a
@@ -123,7 +141,8 @@ Android rejects that operation explicitly.
 
 Application extensions remain delegated-only. They cannot call
 `DCAppAttestService.generateKey`; the host cannot attest on their behalf.
-Use `Latchway/AppExtensions` in the extension target. An App Intent implemented
+Use the `LatchwayAppExtensions` package product, or the `Latchway/AppExtensions` pod if
+the app uses the pod, in the extension target. An App Intent implemented
 in Swift does not need a React Native runtime. Source examples and signed
 physical extension checks are separate; compiling an intent is not proof of
 entitlement isolation, delegated networking or a cross-process logout race.
