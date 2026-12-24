@@ -8,6 +8,7 @@ prepare_react_native_project!
 use_frameworks! :linkage => :static
 
 target 'HelloWorld' do
+  pod 'Latchway/AppAttest', :git => 'https://github.com/Latchway/latchway-ios-sdk.git', :tag => 'v2.0.2'
   config = use_native_modules!
   use_react_native!(
     :path => config[:reactNativePath],

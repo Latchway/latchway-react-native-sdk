@@ -20,6 +20,8 @@ react_native_config = nil
 target 'LatchwayExample' do
   if ENV['LATCHWAY_IOS_SDK_PATH']
     pod 'Latchway', :path => ENV.fetch('LATCHWAY_IOS_SDK_PATH')
+  else
+    pod 'Latchway/AppAttest', :git => 'https://github.com/Latchway/latchway-ios-sdk.git', :tag => 'v2.0.2'
   end
 
   config = use_native_modules!
@@ -35,7 +37,7 @@ target 'AppIntents' do
   if ENV['LATCHWAY_IOS_SDK_PATH']
     pod 'Latchway/AppExtensions', :path => ENV.fetch('LATCHWAY_IOS_SDK_PATH'), :configurations => ['Debug']
   else
-    pod 'Latchway/AppExtensions', '2.0.0', :configurations => ['Debug']
+    pod 'Latchway/AppExtensions', :git => 'https://github.com/Latchway/latchway-ios-sdk.git', :tag => 'v2.0.2', :configurations => ['Debug']
   end
 end
 

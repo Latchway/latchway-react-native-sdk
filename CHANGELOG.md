@@ -12,6 +12,8 @@ Versioning once package publication begins.
   `unknownSystemFailure`. Previously such an installation could stay unable to
   establish a session. The JavaScript API, Android SDK pin, peer ranges and wire
   protocol are unchanged.
+- iOS apps must now add the iOS SDK's Git tag to their Podfile, because CocoaPods
+  trunk no longer accepts new versions. See `docs/native-installation.md`.
 
 ## [2.0.2] - Unreleased
 

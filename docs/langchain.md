@@ -25,7 +25,8 @@ Keep the lockfile. LangChain is not a dependency of the base React Native SDK.
 The base has only two required runtime dependencies: `@latchway/client` for
 shared transport/errors and `web-streams-polyfill` for a private native-response
 stream fallback. That fallback does not replace global streams.
-The native dependencies are iOS 2.0.2 and Android 1.2.2. Normal native
+The native dependencies are iOS 2.0.2 and Android 1.2.2. iOS apps must add the
+[iOS SDK pod](native-installation.md#ios-sdk-pod) to their Podfile. Normal native
 signing, Firebase/other identity and gateway platform policy setup still applies.
 
 ## Application-owned runtime and Babel setup

@@ -7,6 +7,21 @@ compatible with an older JS/native bundle. Historical artifacts are unchanged.
 For React Native 0.74 hosts, follow the complete
 [minimum-version toolchain and New Architecture setup](react-native-compatibility.md).
 
+## iOS SDK pod
+
+CocoaPods trunk stopped accepting new versions on 2 December 2026, so iOS SDK
+2.0.2 is not on the CocoaPods CDN. Add its Git tag to every app target that uses
+React Native in your `Podfile`, then run `pod install`:
+
+```ruby
+pod 'Latchway/AppAttest', :git => 'https://github.com/Latchway/latchway-ios-sdk.git', :tag => 'v2.0.2'
+```
+
+Without this line `pod install` cannot find `Latchway/AppAttest (= 2.0.2)`. When you
+upgrade this package, move the tag to the iOS version it pins. Targets that use other
+subspecs, such as `Latchway/AppExtensions`, need the same `:git` and `:tag`. Expo
+projects that regenerate `ios/` need to add the line through a config plugin.
+
 ## iOS application
 
 Configure `apple.rootKeychainAccessGroup` with the fully resolved private app-ID

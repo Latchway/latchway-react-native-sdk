@@ -87,7 +87,7 @@ try {
         `spec.dependency "Latchway/AppAttest", "${nativeVersion}"`));
     const podfile = join(directory, "ios/Podfile");
     await writeFile(podfile, (await readFile(podfile, "utf8"))
-      .replace("target 'HelloWorld' do", `target 'HelloWorld' do\n  pod 'Latchway/AppAttest', :path => ${JSON.stringify(nativePath)}`));
+      .replace(/pod 'Latchway\/AppAttest', :git => .*/, `pod 'Latchway/AppAttest', :path => ${JSON.stringify(nativePath)}`));
     console.log("Explicit sibling iOS source override enabled; Android retains its exact published native dependency. This is not published iOS dependency proof.");
   }
   await cp(join(root, "integration/consumer/index.ts"), join(directory, "consumer.mts"));

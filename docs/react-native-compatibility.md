@@ -179,8 +179,8 @@ Native and the shared JS client use their locked registry dependencies.
 For a current-source iOS native build, add `--shared-native-development --ios`.
 Keep the matching fresh-only `latchway-ios-sdk` checkout next to this repository.
 The script changes only the disposable host's CocoaPods resolution to that
-explicit sibling source. Omit the source flag for registry-only native resolution
-against pinned iOS 2.0.2 after publication. Android uses native 1.2.2; no local
+explicit sibling source. Omit the source flag to resolve the pinned iOS 2.0.2 Git
+tag. Android uses native 1.2.2; no local
 Maven repository is required for a published consumer.
 
 The core-only package consumer can also check a freshly packed archive with
