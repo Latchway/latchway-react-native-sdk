@@ -17,7 +17,7 @@
   },
   "react_native": {
     "package": "@latchway/react-native",
-    "version": "2.0.2",
+    "version": "2.0.3",
     "baseline": "0.88.2",
     "supported_range": ">=0.74.0 <1.0.0",
     "minimum": {
@@ -49,9 +49,9 @@
   },
   "ios": {
     "pod": "Latchway/AppAttest",
-    "version": "2.0.1",
+    "version": "2.0.2",
     "repository": "https://github.com/Latchway/latchway-ios-sdk.git",
-    "source_commit": "a2c062b66c334d328754eb5a0d5e73f79b5977df",
+    "source_commit": "84edd8d9b31d09c8ed0fd43d8715857221edaac2",
     "minimum_platform": "15.0"
   },
   "android": {

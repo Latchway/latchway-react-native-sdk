@@ -217,7 +217,7 @@ LATCHWAY_NATIVE_REPOSITORY=/absolute/path/to/publication-test-repository \
 ```
 
 Release-consumer CI deliberately removes both overrides and resolves only the
-public CocoaPods and Maven coordinates. Simulator/emulator success establishes
+public iOS Git tag and Maven coordinates. Simulator/emulator success establishes
 consumer compilation; physical App Attest and Play-distributed Play Integrity
 prerequisites are documented in [native installation](../docs/native-installation.md).
 

@@ -35,9 +35,9 @@ React Native 0.82, React 19.1 and Firebase dependency locks.
 
 ## Android host settings
 
-### Version 2.0.2 setup
+### Version 2.0.3 setup
 
-The Android 1.2.2 SDK and RN 2.0.2 bridge compile against API
+The Android 1.2.2 SDK and RN 2.0.3 bridge compile against API
 34, with `minCompileSdk = 34` in their AAR metadata. Android native runtime
 minimum remains 23; the RN bridge runtime minimum remains 24. No Firebase,
 Play Integrity or Kotlin dependency downgrade is part of this change.
@@ -136,7 +136,9 @@ host is a compile/registration check, not a Play-distributed test application.
 Use an Xcode toolchain with Swift 6, an iOS deployment target at least 15.0
 (or the higher minimum required by the host RN release), and CocoaPods.
 The minimum fixture uses iOS 15.1 and static frameworks. Enable New Architecture
-before installing pods:
+before installing pods. React Native 0.74 cannot use the
+Swift package, so also add the [iOS SDK pod](native-installation.md#ios-sdk-dependency)
+to the Podfile:
 
 ```sh
 cd ios
@@ -144,7 +146,7 @@ RCT_NEW_ARCH_ENABLED=1 pod install
 ```
 
 For reproducible installation, set `ENV['RCT_NEW_ARCH_ENABLED'] = '1'` in the
-Podfile as well. See the [minimum host Podfile](https://github.com/Latchway/latchway-react-native-sdk/blob/v1.2.0/integration/minimum-host/ios/Podfile).
+Podfile as well. See the [minimum host Podfile](https://github.com/Latchway/latchway-react-native-sdk/blob/v2.0.3/integration/minimum-host/ios/Podfile).
 App Attest entitlements, root-private Keychain access groups and real-device
 verification remain necessary for authenticated production requests.
 
@@ -157,7 +159,7 @@ to the target. Hosts that already contain Swift do not need another dummy file.
 
 ## Verify current source at the minimum
 
-The current checkout and consumer scripts target the 2.0.2 fresh-account
+The current checkout and consumer scripts target the 2.0.3 fresh-account
 API and its 17-method ABI-3 bridge. Build a new archive from this checkout;
 do not pass an old 1.x archive as proof of
 the changed API. These checks deliberately reject the older bridge surface.
@@ -166,7 +168,7 @@ These checks do not publish packages or change installed application dependencie
 ```sh
 pnpm build
 pnpm pack --pack-destination /absolute/path/to/current-source-archives
-pnpm compatibility:minimum --tarball /absolute/path/to/current-source-archives/latchway-react-native-2.0.2.tgz --keep
+pnpm compatibility:minimum --tarball /absolute/path/to/current-source-archives/latchway-react-native-2.0.3.tgz --keep
 ```
 
 The check installs that archive with strict npm peer validation, asserts that
@@ -179,12 +181,12 @@ Native and the shared JS client use their locked registry dependencies.
 For a current-source iOS native build, add `--shared-native-development --ios`.
 Keep the matching fresh-only `latchway-ios-sdk` checkout next to this repository.
 The script changes only the disposable host's CocoaPods resolution to that
-explicit sibling source. Omit the source flag for registry-only native resolution
-against pinned iOS 2.0.1 after publication. Android uses native 1.2.2; no local
+explicit sibling source. Omit the source flag to resolve the pinned iOS 2.0.2 Git
+tag. Android uses native 1.2.2; no local
 Maven repository is required for a published consumer.
 
 The core-only package consumer can also check a freshly packed archive with
-`pnpm consumer:check --published --react-native-tarball /absolute/path/to/current-source-archives/latchway-react-native-2.0.2.tgz`.
+`pnpm consumer:check --published --react-native-tarball /absolute/path/to/current-source-archives/latchway-react-native-2.0.3.tgz`.
 Here `--published` selects the registry **shared JS client dependency** only.
 It does not mean the React Native archive is published or prove a native build.
 

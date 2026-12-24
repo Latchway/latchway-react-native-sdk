@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format follows Keep a Changelog, and releases will follow Semantic
 Versioning once package publication begins.
 
+## [2.0.3] - Unreleased
+
+- Pin iOS SDK 2.0.2, which replaces an accepted App Attest key that can no longer
+  sign when DeviceCheck reports `invalidInput` or an unclassified error such as
+  `unknownSystemFailure`. Previously such an installation could stay unable to
+  establish a session. The JavaScript API, Android SDK pin, peer ranges and wire
+  protocol are unchanged.
+- On React Native 0.75 or newer, the iOS SDK is now installed as a Swift package,
+  because CocoaPods trunk no longer accepts new versions. React Native 0.74 apps, and
+  apps whose own code uses Latchway, need a change: see `docs/native-installation.md`.
+
 ## [2.0.2] - Unreleased
 
 - Move the development and example baseline to React Native 0.88.2, React

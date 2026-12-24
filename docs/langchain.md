@@ -7,7 +7,7 @@ DPoP and refresh credentials stay native.
 
 ## Install
 
-This guide targets the 2.0.2 supplied-identity API. Upgrade JavaScript and native
+This guide targets the 2.0.3 supplied-identity API. Upgrade JavaScript and native
 apps together; older constructors and authority callbacks are no longer exposed.
 
 The complete LangChain example is tested on React Native 0.82 / React 19.1,
@@ -17,7 +17,7 @@ require downgrading the example or guarantee every third-party dependency on
 the minimum host.
 
 ```sh
-npm install --save-exact @latchway/react-native@2.0.2 @latchway/langchain@1.1.0 \
+npm install --save-exact @latchway/react-native@2.0.3 @latchway/langchain@1.1.0 \
   @latchway/client@1.1.1 @langchain/core@1.2.9 @langchain/openai@1.5.10 openai@7.8.0
 ```
 
@@ -25,7 +25,7 @@ Keep the lockfile. LangChain is not a dependency of the base React Native SDK.
 The base has only two required runtime dependencies: `@latchway/client` for
 shared transport/errors and `web-streams-polyfill` for a private native-response
 stream fallback. That fallback does not replace global streams.
-The native dependencies are iOS 2.0.1 and Android 1.2.2. Normal native
+The native dependencies are iOS 2.0.2 and Android 1.2.2. Normal native
 signing, Firebase/other identity and gateway platform policy setup still applies.
 
 ## Application-owned runtime and Babel setup

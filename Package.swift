@@ -6,7 +6,7 @@ import Foundation
 // This manifest is a development-only bridge test harness (not npm payload).
 let nativeDevelopmentPath = ProcessInfo.processInfo.environment["LATCHWAY_IOS_SDK_PATH"]
 let nativeDependency: Package.Dependency = nativeDevelopmentPath.map { .package(name: "latchway-ios-sdk", path: $0) }
-    ?? .package(url: "https://github.com/Latchway/latchway-ios-sdk.git", revision: "a2c062b66c334d328754eb5a0d5e73f79b5977df")
+    ?? .package(url: "https://github.com/Latchway/latchway-ios-sdk.git", revision: "84edd8d9b31d09c8ed0fd43d8715857221edaac2")
 
 let package = Package(
     name: "LatchwayReactNativeBridgeConformance",
