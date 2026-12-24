@@ -24,7 +24,7 @@ Pod::Spec.new do |spec|
     "DEFINES_MODULE" => "YES",
   }
 
-  spec.dependency "Latchway/AppAttest", "2.0.1"
+  spec.dependency "Latchway/AppAttest", "2.0.2"
   if respond_to?(:install_modules_dependencies, true)
     install_modules_dependencies(spec)
   else

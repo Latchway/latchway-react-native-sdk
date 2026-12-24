@@ -78,8 +78,8 @@ See [supplied identity](docs/supplied-identity.md) and
   explicit required-attestation `sharedNativeCallers` policy.
 - Node 24.19+ and pnpm 10.15 for repository development.
 
-Install `@latchway/react-native@2.0.2`, update Pods, and rebuild both native apps.
-Native pins are iOS 2.0.1 and Android 1.2.2; the JavaScript client is 1.1.1.
+Install `@latchway/react-native@2.0.3`, update Pods, and rebuild both native apps.
+Native pins are iOS 2.0.2 and Android 1.2.2; the JavaScript client is 1.1.1.
 Use one native SDK implementation. RN and native must not link separate iOS
 CocoaPods and SPM copies. See [native installation](docs/native-installation.md)
 and [minimum-host toolchain](docs/react-native-compatibility.md).

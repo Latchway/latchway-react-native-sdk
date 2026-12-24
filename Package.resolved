@@ -1,5 +1,5 @@
 {
-  "originHash" : "63045f73142719a5cdd72d2016617f50319ca430ffde92ab05c06e2b8b2d0d42",
+  "originHash" : "2c26c7946c397ccfb8d7b8613f1977471da32ca37b4b7a743513b31b8fcabf17",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -15,7 +15,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Latchway/latchway-ios-sdk.git",
       "state" : {
-        "revision" : "a2c062b66c334d328754eb5a0d5e73f79b5977df"
+        "revision" : "84edd8d9b31d09c8ed0fd43d8715857221edaac2"
       }
     },
     {

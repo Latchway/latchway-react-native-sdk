@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/Latchway/latchway-react-native-sdk",
-  "release": "v2.0.2",
-  "version": "2.0.2",
+  "release": "v2.0.3",
+  "version": "2.0.3",
   "package": "@latchway/react-native",
   "documents": [
     {
@@ -59,7 +59,7 @@
       "path": "frameworks/error-handling.md",
       "kind": "framework",
       "source": {
-        "file": "docs/release/v2.0.2.md",
+        "file": "docs/release/v2.0.3.md",
         "start_line": 1
       }
     }
@@ -67,7 +67,7 @@
   "supported_versions": [
     {
       "name": "@latchway/react-native",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "source": {
         "file": "package.json",
         "start_line": 1,
@@ -76,7 +76,7 @@
     },
     {
       "name": "@latchway/react-native/testing",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "source": {
         "file": "package.json",
         "start_line": 1,
@@ -85,7 +85,7 @@
     },
     {
       "name": "@latchway/react-native/package.json",
-      "version": "2.0.2",
+      "version": "2.0.3",
       "source": {
         "file": "package.json",
         "start_line": 1,
@@ -189,7 +189,7 @@
     },
     {
       "name": "Latchway iOS AppAttest",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "source": {
         "file": "LatchwayReactNative.podspec",
         "start_line": 27,
